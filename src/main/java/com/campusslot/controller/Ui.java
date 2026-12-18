@@ -11,6 +11,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.event.ActionEvent;
 import javafx.scene.Node;
@@ -115,6 +116,10 @@ final class Ui {
         dialog.setHeaderText(null);
         dialog.getDialogPane().getStylesheets().addAll(Views.stylesheets());
         dialog.getDialogPane().setContent(new VBox(12, form, error));
+        // A dialog does not resize itself when its content grows, so without this the
+        // error message would push the buttons out of the window.
+        error.textProperty().addListener((obs, old, text) ->
+                Platform.runLater(() -> dialog.getDialogPane().getScene().getWindow().sizeToScene()));
         dialog.getDialogPane().getButtonTypes().addAll(confirm, ButtonType.CANCEL);
 
         Object[] result = new Object[1];
