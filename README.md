@@ -7,6 +7,8 @@ Built with Java 21, JavaFX, SQLite (JDBC), Maven and JUnit 5.
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
+**Demo video:** [docs/video/campusslot-demo.mp4](docs/video/campusslot-demo.mp4) (2 min 15 s)
+
 ## Features
 
 - **Rooms**: create, edit, archive and search rooms; filter by type, building and
