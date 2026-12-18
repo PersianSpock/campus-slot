@@ -1,0 +1,213 @@
+/* CampusSlot theme: navy sidebar, white content, blue primary actions. */
+.root {
+    -cs-navy: #14213d;
+    -cs-navy-light: #1f3157;
+    -cs-blue: #2563eb;
+    -cs-blue-dark: #1d4ed8;
+    -cs-green: #16a34a;
+    -cs-amber: #f59e0b;
+    -cs-red: #dc2626;
+    -cs-text: #1f2937;
+    -cs-muted: #6b7280;
+    -cs-border: #e5e7eb;
+    -cs-surface: #f8fafc;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "DejaVu Sans", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -cs-text;
+}
+
+/* Shell */
+.header {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent -cs-border transparent;
+    -fx-padding: 12 24 12 24;
+}
+.brand {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cs-navy;
+}
+.header-date {
+    -fx-text-fill: -cs-muted;
+}
+.sidebar {
+    -fx-background-color: -cs-navy;
+    -fx-padding: 16 10 16 10;
+    -fx-spacing: 4;
+    -fx-pref-width: 180;
+}
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: #cbd5e1;
+    -fx-alignment: center-left;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.nav-button:hover {
+    -fx-background-color: -cs-navy-light;
+}
+.nav-button:selected {
+    -fx-background-color: -cs-blue;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.content {
+    -fx-background-color: white;
+}
+
+/* Screens */
+.screen {
+    -fx-padding: 22 26 22 26;
+    -fx-spacing: 14;
+    -fx-background-color: white;
+}
+.screen-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+.toolbar {
+    -fx-spacing: 8;
+}
+.status {
+    -fx-text-fill: -cs-green;
+}
+
+/* Cards */
+.card-row {
+    -fx-spacing: 14;
+}
+.card {
+    -fx-background-color: -cs-surface;
+    -fx-border-color: -cs-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 14 16 14 16;
+    -fx-spacing: 6;
+}
+.card-title {
+    -fx-text-fill: -cs-muted;
+    -fx-font-size: 12px;
+}
+.card-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+.card-value.good {
+    -fx-text-fill: -cs-green;
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: -cs-surface;
+}
+.button.primary, .dialog-pane .button:default {
+    -fx-background-color: -cs-blue;
+    -fx-border-color: -cs-blue;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.button.primary:hover, .dialog-pane .button:default:hover {
+    -fx-background-color: -cs-blue-dark;
+}
+.button.danger {
+    -fx-text-fill: -cs-red;
+    -fx-border-color: #fca5a5;
+}
+
+/* Tables */
+.table-view {
+    -fx-border-color: -cs-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.table-view .column-header {
+    -fx-background-color: -cs-surface;
+    -fx-font-weight: bold;
+}
+.empty-state {
+    -fx-text-fill: -cs-muted;
+    -fx-font-size: 13px;
+    -fx-padding: 18;
+}
+
+/* Forms */
+.form {
+    -fx-hgap: 12;
+    -fx-vgap: 10;
+}
+.form-error {
+    -fx-text-fill: -cs-red;
+}
+.text-field.invalid {
+    -fx-border-color: -cs-red;
+    -fx-border-radius: 3;
+}
+
+/* Daily calendar */
+.calendar-scroll {
+    -fx-border-color: -cs-border;
+    -fx-border-radius: 6;
+    -fx-background-color: white;
+}
+.calendar-scroll > .viewport {
+    -fx-background-color: white;
+}
+.calendar {
+    -fx-padding: 8 12 10 12;
+    -fx-vgap: 4;
+}
+.calendar-hour {
+    -fx-text-fill: -cs-muted;
+    -fx-font-size: 11px;
+}
+.calendar-room {
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+.slot {
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-font-size: 11px;
+    -fx-padding: 0 4 0 4;
+}
+.slot-free {
+    -fx-background-color: #dcfce7;
+    -fx-background-radius: 4;
+}
+.slot-booked {
+    -fx-background-color: -cs-amber;
+    -fx-background-radius: 4;
+    -fx-border-color: white;
+    -fx-border-width: 0 1 0 1;
+    -fx-text-fill: #422006;
+}
+.slot-cleanup {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 4;
+}
+.legend {
+    -fx-padding: 2 10 2 10;
+    -fx-font-size: 11px;
+}
+
+/* Charts */
+.default-color0.chart-bar {
+    -fx-bar-fill: -cs-blue;
+}
+.chart-plot-background {
+    -fx-background-color: white;
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.campusslot.controller.StudentController" styleClass="screen">
+    <HBox alignment="CENTER_LEFT">
+        <Label text="Students" styleClass="screen-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Register student" onAction="#registerStudent" styleClass="primary"/>
+    </HBox>
+    <HBox styleClass="toolbar" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search student number, name or email" prefWidth="320"/>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+    </TableView>
+    <HBox styleClass="toolbar" alignment="CENTER_RIGHT">
+        <Button fx:id="historyButton" text="Booking history" onAction="#viewHistory"/>
+        <Button fx:id="editButton" text="Edit" onAction="#editStudent"/>
+        <Button fx:id="activeButton" text="Deactivate" onAction="#toggleActive" styleClass="danger"/>
+    </HBox>
+</VBox>

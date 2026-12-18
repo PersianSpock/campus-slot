@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.campusslot.controller.SettingsController" styleClass="screen">
+    <Label text="Settings" styleClass="screen-title"/>
+    <VBox styleClass="card">
+        <Label text="Database backup" styleClass="section-title"/>
+        <Label text="Save a copy of every room, student and booking to a file of your choice." wrapText="true"/>
+        <Button text="Back up database" onAction="#backupDatabase"/>
+    </VBox>
+    <VBox styleClass="card">
+        <Label text="Demonstration data" styleClass="section-title"/>
+        <Label text="Replace the current data with fictional rooms, students and four weeks of bookings." wrapText="true"/>
+        <Button text="Load demonstration data" onAction="#loadDemoData" styleClass="danger"/>
+    </VBox>
+    <Label fx:id="statusLabel" styleClass="status"/>
+</VBox>
