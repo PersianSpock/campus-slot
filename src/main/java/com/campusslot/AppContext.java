@@ -8,8 +8,10 @@ import com.campusslot.repository.StudentRepository;
 import com.campusslot.repository.jdbc.JdbcBookingRepository;
 import com.campusslot.repository.jdbc.JdbcRoomRepository;
 import com.campusslot.repository.jdbc.JdbcStudentRepository;
+import com.campusslot.service.AnalyticsService;
 import com.campusslot.service.BookingService;
 import com.campusslot.service.BookingValidator;
+import com.campusslot.service.DemoDataService;
 import com.campusslot.service.RoomService;
 import com.campusslot.service.SchedulingService;
 import com.campusslot.service.StudentService;
@@ -30,11 +32,14 @@ public final class AppContext implements AutoCloseable {
     private final RoomService roomService;
     private final BookingService bookingService;
     private final SchedulingService schedulingService;
+    private final AnalyticsService analyticsService;
+    private final DemoDataService demoDataService;
 
     public AppContext(DatabaseManager database, Clock clock) {
         this.database = database;
         this.clock = clock;
-        new DatabaseInitializer(database).initialize();
+        DatabaseInitializer initializer = new DatabaseInitializer(database);
+        initializer.initialize();
 
         studentRepository = new JdbcStudentRepository(database);
         roomRepository = new JdbcRoomRepository(database);
@@ -46,6 +51,9 @@ public final class AppContext implements AutoCloseable {
         bookingService = new BookingService(bookingRepository, studentRepository, roomRepository,
                 validator, database, clock);
         schedulingService = new SchedulingService(roomRepository, validator);
+        analyticsService = new AnalyticsService(bookingRepository, roomRepository, studentRepository, clock);
+        demoDataService = new DemoDataService(initializer, studentRepository, roomRepository,
+                bookingRepository, database, clock);
     }
 
     public DatabaseManager database() {
@@ -82,6 +90,14 @@ public final class AppContext implements AutoCloseable {
 
     public SchedulingService schedulingService() {
         return schedulingService;
+    }
+
+    public AnalyticsService analyticsService() {
+        return analyticsService;
+    }
+
+    public DemoDataService demoDataService() {
+        return demoDataService;
     }
 
     @Override
