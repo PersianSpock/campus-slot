@@ -36,3 +36,8 @@ CREATE TABLE IF NOT EXISTS bookings (
 CREATE INDEX IF NOT EXISTS idx_bookings_room_start ON bookings (room_id, start_time);
 
 CREATE INDEX IF NOT EXISTS idx_bookings_student_start ON bookings (student_id, start_time);
+
+CREATE TABLE IF NOT EXISTS settings (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);

@@ -1,4 +1,5 @@
-/* CampusSlot theme: navy sidebar, white content, blue primary actions. */
+/* CampusSlot theme: navy sidebar, white content, blue primary actions.
+   Every colour is a variable on .root so that dark.css can replace them. */
 .root {
     -cs-navy: #14213d;
     -cs-navy-light: #1f3157;
@@ -11,6 +12,14 @@
     -cs-muted: #6b7280;
     -cs-border: #e5e7eb;
     -cs-surface: #f8fafc;
+    -cs-bg: white;
+    -cs-brand: #14213d;
+    -cs-nav-text: #cbd5e1;
+    -cs-control-border: #cbd5e1;
+    -cs-danger-border: #fca5a5;
+    -cs-free: #dcfce7;
+    -cs-cleanup: #cbd5e1;
+    -cs-booked-text: #422006;
     -fx-font-family: "Segoe UI", "Helvetica Neue", "DejaVu Sans", sans-serif;
     -fx-font-size: 13px;
     -fx-text-fill: -cs-text;
@@ -18,14 +27,14 @@
 
 /* Shell */
 .header {
-    -fx-background-color: white;
+    -fx-background-color: -cs-bg;
     -fx-border-color: transparent transparent -cs-border transparent;
     -fx-padding: 12 24 12 24;
 }
 .brand {
     -fx-font-size: 20px;
     -fx-font-weight: bold;
-    -fx-text-fill: -cs-navy;
+    -fx-text-fill: -cs-brand;
 }
 .header-date {
     -fx-text-fill: -cs-muted;
@@ -39,7 +48,7 @@
 .nav-button {
     -fx-background-color: transparent;
     -fx-background-radius: 6;
-    -fx-text-fill: #cbd5e1;
+    -fx-text-fill: -cs-nav-text;
     -fx-alignment: center-left;
     -fx-padding: 10 14 10 14;
     -fx-font-size: 14px;
@@ -54,14 +63,14 @@
     -fx-font-weight: bold;
 }
 .content {
-    -fx-background-color: white;
+    -fx-background-color: -cs-bg;
 }
 
 /* Screens */
 .screen {
     -fx-padding: 22 26 22 26;
     -fx-spacing: 14;
-    -fx-background-color: white;
+    -fx-background-color: -cs-bg;
 }
 .screen-title {
     -fx-font-size: 22px;
@@ -104,8 +113,8 @@
 
 /* Buttons */
 .button {
-    -fx-background-color: white;
-    -fx-border-color: #cbd5e1;
+    -fx-background-color: -cs-bg;
+    -fx-border-color: -cs-control-border;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
     -fx-padding: 6 14 6 14;
@@ -125,7 +134,7 @@
 }
 .button.danger {
     -fx-text-fill: -cs-red;
-    -fx-border-color: #fca5a5;
+    -fx-border-color: -cs-danger-border;
 }
 
 /* Tables */
@@ -161,10 +170,10 @@
 .calendar-scroll {
     -fx-border-color: -cs-border;
     -fx-border-radius: 6;
-    -fx-background-color: white;
+    -fx-background-color: -cs-bg;
 }
 .calendar-scroll > .viewport {
-    -fx-background-color: white;
+    -fx-background-color: -cs-bg;
 }
 .calendar {
     -fx-padding: 8 12 10 12;
@@ -185,18 +194,18 @@
     -fx-padding: 0 4 0 4;
 }
 .slot-free {
-    -fx-background-color: #dcfce7;
+    -fx-background-color: -cs-free;
     -fx-background-radius: 4;
 }
 .slot-booked {
     -fx-background-color: -cs-amber;
     -fx-background-radius: 4;
-    -fx-border-color: white;
+    -fx-border-color: -cs-bg;
     -fx-border-width: 0 1 0 1;
-    -fx-text-fill: #422006;
+    -fx-text-fill: -cs-booked-text;
 }
 .slot-cleanup {
-    -fx-background-color: #cbd5e1;
+    -fx-background-color: -cs-cleanup;
     -fx-background-radius: 4;
 }
 .legend {
@@ -209,5 +218,5 @@
     -fx-bar-fill: -cs-blue;
 }
 .chart-plot-background {
-    -fx-background-color: white;
+    -fx-background-color: -cs-bg;
 }

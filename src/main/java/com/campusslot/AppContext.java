@@ -4,9 +4,11 @@ import com.campusslot.database.DatabaseInitializer;
 import com.campusslot.database.DatabaseManager;
 import com.campusslot.repository.BookingRepository;
 import com.campusslot.repository.RoomRepository;
+import com.campusslot.repository.SettingsRepository;
 import com.campusslot.repository.StudentRepository;
 import com.campusslot.repository.jdbc.JdbcBookingRepository;
 import com.campusslot.repository.jdbc.JdbcRoomRepository;
+import com.campusslot.repository.jdbc.JdbcSettingsRepository;
 import com.campusslot.repository.jdbc.JdbcStudentRepository;
 import com.campusslot.service.AnalyticsService;
 import com.campusslot.service.BookingService;
@@ -14,6 +16,7 @@ import com.campusslot.service.BookingValidator;
 import com.campusslot.service.DemoDataService;
 import com.campusslot.service.RoomService;
 import com.campusslot.service.SchedulingService;
+import com.campusslot.service.SettingsService;
 import com.campusslot.service.StudentService;
 import java.time.Clock;
 
@@ -34,6 +37,7 @@ public final class AppContext implements AutoCloseable {
     private final SchedulingService schedulingService;
     private final AnalyticsService analyticsService;
     private final DemoDataService demoDataService;
+    private final SettingsService settingsService;
 
     public AppContext(DatabaseManager database, Clock clock) {
         this.database = database;
@@ -44,6 +48,7 @@ public final class AppContext implements AutoCloseable {
         studentRepository = new JdbcStudentRepository(database);
         roomRepository = new JdbcRoomRepository(database);
         bookingRepository = new JdbcBookingRepository(database, studentRepository, roomRepository);
+        SettingsRepository settingsRepository = new JdbcSettingsRepository(database);
 
         BookingValidator validator = new BookingValidator(bookingRepository, clock);
         studentService = new StudentService(studentRepository, bookingRepository, clock);
@@ -54,6 +59,7 @@ public final class AppContext implements AutoCloseable {
         analyticsService = new AnalyticsService(bookingRepository, roomRepository, studentRepository, clock);
         demoDataService = new DemoDataService(initializer, studentRepository, roomRepository,
                 bookingRepository, database, clock);
+        settingsService = new SettingsService(settingsRepository);
     }
 
     public DatabaseManager database() {
@@ -98,6 +104,10 @@ public final class AppContext implements AutoCloseable {
 
     public DemoDataService demoDataService() {
         return demoDataService;
+    }
+
+    public SettingsService settingsService() {
+        return settingsService;
     }
 
     @Override

@@ -20,9 +20,12 @@ Built with Java 21, JavaFX, SQLite (JDBC), Maven and JUnit 5.
   capacity, and lets you book one in a click.
 - **Reports**: most booked rooms, peak hours, utilization, cancellation rate, date
   range filter and CSV export.
-- **Settings**: database backup and loading of demonstration data.
+- **Settings**: light or dark theme (applied instantly and remembered), database backup and
+  loading of demonstration data.
 
 ![Smart suggestions](docs/screenshots/smart-suggestions.png)
+
+![Dark theme](docs/screenshots/dashboard-dark.png)
 
 ### Room types
 
@@ -83,5 +86,5 @@ and design decisions.
 
 `mvn test` runs the JUnit 5 suite: time slot arithmetic, room behaviour, the booking
 engine and every booking rule, rescheduling rollback, smart scheduling and ranking,
-repositories against a real SQLite database, persistence across restarts, analytics
-and CSV export.
+repositories against a real SQLite database, persistence across restarts, analytics,
+CSV export and saved preferences.

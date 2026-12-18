@@ -24,8 +24,9 @@ public class Main extends Application {
         Path databaseFile = Path.of(System.getProperty(DATABASE_PROPERTY, DEFAULT_DATABASE));
         app = new AppContext(DatabaseManager.forFile(databaseFile), Clock.systemDefaultZone());
 
+        Views.useTheme(app.settingsService().theme());
         Scene scene = new Scene(Views.load("main", app), 1180, 760);
-        scene.getStylesheets().add(Views.stylesheet());
+        Views.apply(scene);
         stage.setTitle("CampusSlot");
         stage.setMinWidth(980);
         stage.setMinHeight(640);

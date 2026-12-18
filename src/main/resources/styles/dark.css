@@ -1,0 +1,52 @@
+/* Dark theme. Loaded after app.css, so these values replace the light ones. */
+.root {
+    -cs-navy: #0b1220;
+    -cs-navy-light: #172033;
+    -cs-blue: #3b82f6;
+    -cs-blue-dark: #2563eb;
+    -cs-green: #4ade80;
+    -cs-amber: #f59e0b;
+    -cs-red: #f87171;
+    -cs-text: #e5e7eb;
+    -cs-muted: #9ca3af;
+    -cs-border: #374151;
+    -cs-surface: #1f2937;
+    -cs-bg: #111827;
+    -cs-brand: #f3f4f6;
+    -cs-nav-text: #cbd5e1;
+    -cs-control-border: #4b5563;
+    -cs-danger-border: #7f1d1d;
+    -cs-free: #14532d;
+    -cs-cleanup: #475569;
+    -cs-booked-text: #422006;
+
+    /* Modena derives every standard control (inputs, combo boxes, tables,
+       date pickers, scroll bars, charts) from these. */
+    -fx-base: #1f2937;
+    -fx-background: #111827;
+    -fx-control-inner-background: #1f2937;
+    -fx-control-inner-background-alt: #263244;
+    -fx-accent: #3b82f6;
+    -fx-focus-color: #3b82f6;
+    -fx-faint-focus-color: #3b82f633;
+    -fx-text-base-color: #e5e7eb;
+    -fx-text-background-color: #e5e7eb;
+    -fx-text-inner-color: #e5e7eb;
+    -fx-prompt-text-fill: #9ca3af;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: -cs-surface;
+}
+.table-row-cell:filled:selected {
+    -fx-background: -cs-blue;
+}
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: #374151;
+}
+.list-cell:filled:selected {
+    -fx-background-color: -cs-blue;
+    -fx-text-fill: white;
+}

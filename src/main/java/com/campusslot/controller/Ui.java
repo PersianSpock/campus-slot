@@ -113,7 +113,7 @@ final class Ui {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle(title);
         dialog.setHeaderText(null);
-        dialog.getDialogPane().getStylesheets().add(Views.stylesheet());
+        dialog.getDialogPane().getStylesheets().addAll(Views.stylesheets());
         dialog.getDialogPane().setContent(new VBox(12, form, error));
         dialog.getDialogPane().getButtonTypes().addAll(confirm, ButtonType.CANCEL);
 
@@ -154,7 +154,7 @@ final class Ui {
         Alert alert = new Alert(AlertType.CONFIRMATION, message, ButtonType.OK, ButtonType.CANCEL);
         alert.setTitle(title);
         alert.setHeaderText(title);
-        alert.getDialogPane().getStylesheets().add(Views.stylesheet());
+        alert.getDialogPane().getStylesheets().addAll(Views.stylesheets());
         return alert.showAndWait().filter(ButtonType.OK::equals).isPresent();
     }
 
@@ -162,7 +162,7 @@ final class Ui {
         Alert alert = new Alert(type, message, ButtonType.OK);
         alert.setTitle(title);
         alert.setHeaderText(title);
-        alert.getDialogPane().getStylesheets().add(Views.stylesheet());
+        alert.getDialogPane().getStylesheets().addAll(Views.stylesheets());
         alert.showAndWait();
     }
 }

@@ -13,7 +13,7 @@ There is no authentication, no network access and no external API.
 | M04 | Booking management | Create, reschedule and cancel bookings; daily calendar; booking history |
 | M05 | Smart scheduling   | Ranked alternative slots and rooms when a request conflicts |
 | M06 | Reports            | Most booked rooms, peak hours, utilization, cancellation rate, date range, CSV export |
-| M07 | Settings           | Database backup, demonstration data |
+| M07 | Settings           | Light or dark theme, database backup, demonstration data |
 
 ## Room types
 
@@ -78,6 +78,13 @@ the requested time, so every suggestion is a later slot.
   Cleanup time and cancelled bookings are excluded.
 - **Cancellation rate** = cancelled bookings / all bookings starting in the range.
 - **Peak hours** = number of confirmed bookings occupying each hour from 08:00 to 19:00.
+
+## Preferences
+
+- The theme is `LIGHT` or `DARK`. Choosing one applies to every window at once and is
+  saved in the database, so it is restored at the next start. A missing or unrecognised
+  stored value means `LIGHT`.
+- Loading demonstration data replaces rooms, students and bookings but keeps preferences.
 
 ## Data
 

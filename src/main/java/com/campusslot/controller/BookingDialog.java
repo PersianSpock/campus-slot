@@ -195,7 +195,7 @@ final class BookingDialog {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Requested slot unavailable");
         dialog.setHeaderText(room.getName() + ", " + Ui.dateAndTime(slot));
-        dialog.getDialogPane().getStylesheets().add(Views.stylesheet());
+        dialog.getDialogPane().getStylesheets().addAll(Views.stylesheets());
         dialog.getDialogPane().setContent(new VBox(10, reason, new Label("Suggested alternatives"), list));
         dialog.getDialogPane().getButtonTypes().addAll(bookSelected, ButtonType.CANCEL);
         dialog.getDialogPane().lookupButton(bookSelected)

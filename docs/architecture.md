@@ -146,6 +146,10 @@ erDiagram
         integer room_id PK, FK
         text equipment PK
     }
+    SETTINGS {
+        text key PK
+        text value
+    }
     BOOKINGS {
         integer id PK
         integer student_id FK
@@ -157,6 +161,9 @@ erDiagram
         text created_at
     }
 ```
+
+`SETTINGS` holds application preferences such as the theme and is unrelated to the other
+tables.
 
 Archiving a room or deactivating a student only clears an `active` flag, so booking
 history is never lost. Foreign keys are enforced on every connection.
@@ -173,6 +180,7 @@ history is never lost. Foreign keys are enforced on every connection.
 | Check and write in one transaction | SQLite cannot express "no overlap" as a constraint, so the service checks and inserts inside one transaction. |
 | `Clock` is injected | "No bookings in the past" and "upcoming" become deterministic in tests. |
 | One shared connection | A single-operator desktop app needs no pool, and an in-memory test database stays alive. |
+| The theme is chosen through `Views` | Dialogs are separate windows that do not inherit stylesheets, so one place decides which stylesheets every window gets. Colours are variables in `app.css`; `dark.css` only overrides them. |
 | "Completed" is derived | A confirmed booking whose end time has passed needs no background job to update it. |
 
 ## Smart scheduling

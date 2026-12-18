@@ -125,7 +125,7 @@ public class RoomController {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Schedule");
         dialog.setHeaderText(room.getName() + " - " + room.type().displayName());
-        dialog.getDialogPane().getStylesheets().add(Views.stylesheet());
+        dialog.getDialogPane().getStylesheets().addAll(Views.stylesheets());
         dialog.getDialogPane().setContent(new VBox(10, date, bookings));
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
         dialog.showAndWait();

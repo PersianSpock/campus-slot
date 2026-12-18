@@ -87,7 +87,7 @@ public class StudentController {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Booking history");
         dialog.setHeaderText(student.toString());
-        dialog.getDialogPane().getStylesheets().add(Views.stylesheet());
+        dialog.getDialogPane().getStylesheets().addAll(Views.stylesheets());
         dialog.getDialogPane().setContent(history);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
         dialog.showAndWait();
